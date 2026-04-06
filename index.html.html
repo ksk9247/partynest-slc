@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PartyNest SLC — Plan your whole party in one place</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #D4537E;
+    --pink-light: #FBEAF0;
+    --pink-mid: #ED93B1;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --amber: #EF9F27;
+    --amber-light: #FAEEDA;
+    --purple: #7F77DD;
+    --purple-light: #EEEDFE;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --blue: #378ADD;
+    --blue-light: #E6F1FB;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --text-hint: #a0a0a0;
+    --border: rgba(0,0,0,0.08);
+    --border-med: rgba(0,0,0,0.14);
+    --bg: #FAFAF8;
+    --white: #ffffff;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-pill: 99px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  button { cursor: pointer; font-family: inherit; }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--pink);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-mark svg { width: 18px; height: 18px; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .nav-link:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(212,83,126,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--pink-light);
+    color: #72243E;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(212,83,126,0.15);
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--pink);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 54px);
+    color: var(--text);
+    max-width: 600px;
+    margin: 0 auto 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--pink);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 420px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .hero-form {
+    display: flex;
+    gap: 10px;
+    max-width: 460px;
+    margin: 0 auto 1rem;
+    background: var(--white);
+    border: 1.5px solid var(--border-med);
+    border-radius: var(--radius-pill);
+    padding: 6px 6px 6px 18px;
+    transition: border-color 0.2s;
+  }
+
+  .hero-form:focus-within { border-color: var(--pink); }
+
+  .hero-form input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    background: transparent;
+    color: var(--text);
+  }
+
+  .hero-form input::placeholder { color: var(--text-hint); }
+
+  .hero-form button {
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 9px 20px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+
+  .hero-form button:hover { opacity: 0.88; }
+
+  .hero-note {
+    font-size: 12px;
+    color: var(--text-hint);
+    margin-bottom: 3rem;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* SECTION SHARED */
+  .section {
+    padding: 4rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-inner { max-width: 900px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 8px;
+  }
+
+  .section h2 {
+    font-size: clamp(22px, 4vw, 32px);
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  /* CATEGORIES */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  @media (min-width: 600px) {
+    .cat-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+
+  .cat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 0.75rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+
+  .cat-card:hover {
+    border-color: var(--border-med);
+    transform: translateY(-2px);
+  }
+
+  .cat-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cat-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .cat-count {
+    font-size: 11px;
+    color: var(--text-hint);
+    margin-top: 3px;
+  }
+
+  /* VENDORS */
+  .vendor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .vendor-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+
+  .vendor-card:hover {
+    border-color: var(--border-med);
+    transform: translateY(-2px);
+  }
+
+  .vendor-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .vendor-avatar {
+    width: 44px; height: 44px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .vendor-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .vendor-type {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .stars {
+    font-size: 12px;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+
+  .stars span { color: var(--text-muted); }
+
+  .vendor-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .vendor-price {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .vendor-price strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .vendor-btn {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border-med);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .vendor-btn:hover {
+    background: var(--pink-light);
+    border-color: rgba(212,83,126,0.25);
+    color: #72243E;
+  }
+
+  /* HOW IT WORKS */
+  .how-section { background: var(--white); }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+  }
+
+  .how-step { position: relative; }
+
+  .how-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--pink-light);
+    color: #72243E;
+    font-size: 15px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .how-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .how-body {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--bg); }
+
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .test-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+
+  .test-stars {
+    color: var(--amber);
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .test-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 14px;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+  }
+
+  .test-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .test-avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .test-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .test-detail { font-size: 11px; color: var(--text-hint); }
+
+  /* VENDOR CTA STRIP */
+  .vendor-strip {
+    background: var(--text);
+    color: white;
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .vendor-strip h2 {
+    font-size: clamp(20px, 4vw, 28px);
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .vendor-strip p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .strip-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .strip-btn-primary {
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+
+  .strip-btn-primary:hover { opacity: 0.85; }
+
+  .strip-btn-secondary {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 10px 24px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .strip-btn-secondary:hover { border-color: rgba(255,255,255,0.5); }
+
+  /* FINAL CTA */
+  .final-cta {
+    padding: 5rem 2rem;
+    text-align: center;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .final-cta h2 {
+    font-size: clamp(24px, 5vw, 40px);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .final-cta h2 em {
+    font-style: italic;
+    color: var(--pink);
+  }
+
+  .final-cta p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .final-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: var(--radius-pill);
+    font-size: 15px;
+    font-weight: 500;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-med);
+    padding: 12px 28px;
+    border-radius: var(--radius-pill);
+    font-size: 15px;
+    transition: border-color 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--text-muted); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer-link {
+    font-size: 13px;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+
+  .footer-link:hover { color: var(--text); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--text-hint);
+    width: 100%;
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge { animation: fadeUp 0.5s ease both; }
+  .hero h1 { animation: fadeUp 0.5s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.5s 0.2s ease both; }
+  .hero-form { animation: fadeUp 0.5s 0.3s ease both; }
+  .hero-note { animation: fadeUp 0.5s 0.35s ease both; }
+  .stats-row { animation: fadeUp 0.5s 0.4s ease both; }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links .nav-link { display: none; }
+    .hero { padding: 3rem 1rem 2.5rem; }
+    .section { padding: 3rem 1rem; }
+    .cat-grid { grid-template-columns: repeat(3, 1fr); }
+    .stats-row { gap: 1.5rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="9" cy="7" r="4" fill="white" fill-opacity="0.9"/>
+        <rect x="4" y="11" width="10" height="2" rx="1" fill="white" fill-opacity="0.7"/>
+        <rect x="6" y="13" width="6" height="3" rx="1" fill="white" fill-opacity="0.5"/>
+      </svg>
+    </div>
+    PartyNest SLC
+  </div>
+  <div class="nav-links">
+    <a class="nav-link" href="#categories">Browse vendors</a>
+    <a class="nav-link" href="#how">How it works</a>
+    <a class="nav-link" href="#vendors">Featured</a>
+    <button class="nav-cta" onclick="document.getElementById('vendor-form').scrollIntoView({behavior:'smooth'})">List your business</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Salt Lake City's party marketplace</div>
+  <h1>Plan your whole party <em>in one place</em></h1>
+  <p class="hero-sub">Browse and book local vendors — cake, decor, catering, tents, entertainment — all in one checkout. No more calling 8 people separately.</p>
+  <div class="hero-form">
+    <input type="text" placeholder="What are you celebrating? (birthday, baby shower...)" />
+    <button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Find vendors</button>
+  </div>
+  <p class="hero-note">Free to browse &nbsp;·&nbsp; No booking fees for customers &nbsp;·&nbsp; Salt Lake City, UT</p>
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">local vendors</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">parties planned</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">average rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="section-inner">
+    <div class="section-label">browse by category</div>
+    <h2>Everything your party needs</h2>
+    <p class="section-sub">From the cake to the tent — all local, all vetted.</p>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-icon" style="background:var(--pink-light);">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="12" width="16" height="7" rx="2.5" fill="#D4537E"/><rect x="6" y="7" width="10" height="5" rx="1.5" fill="#ED93B1"/><circle cx="11" cy="7" r="2.5" fill="#993556"/><rect x="10" y="2" width="2" height="5" rx="1" fill="#993556"/></svg>
+        </div>
+        <div class="cat-name">Cake &amp; desserts</div>
+        <div class="cat-count">8 vendors</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:var(--teal-light);">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="9" r="5" fill="#5DCAA5"/><rect x="5" y="14" width="12" height="2.5" rx="1.25" fill="#1D9E75"/><rect x="7" y="16.5" width="8" height="3.5" rx="1.25" fill="#0F6E56"/></svg>
+        </div>
+        <div class="cat-name">Decor &amp; balloons</div>
+        <div class="cat-count">10 vendors</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:var(--amber-light);">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1" y="11" width="20" height="8" rx="2.5" fill="#EF9F27"/><path d="M1 11 Q11 4 21 11" fill="#FAC775"/></svg>
+        </div>
+        <div class="cat-name">Tent &amp; furniture</div>
+        <div class="cat-count">6 vendors</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:var(--purple-light);">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="6" width="18" height="12" rx="2.5" fill="#AFA9EC"/><rect x="6" y="10" width="10" height="2.5" rx="1.25" fill="#7F77DD"/><rect x="8" y="13.5" width="6" height="1.5" rx="0.75" fill="#7F77DD"/></svg>
+        </div>
+        <div class="cat-name">Catering &amp; food</div>
+        <div class="cat-count">9 vendors</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:var(--coral-light);">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="4" fill="#F0997B"/><path d="M4 20 Q11 13 18 20" fill="#D85A30"/></svg>
+        </div>
+        <div class="cat-name">Entertainment</div>
+        <div class="cat-count">7 vendors</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:var(--blue-light);">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="12" rx="2.5" fill="#85B7EB"/><circle cx="11" cy="10" r="4" fill="#378ADD"/><rect x="7" y="16" width="8" height="3" rx="1.25" fill="#185FA5"/></svg>
+        </div>
+        <div class="cat-name">Photography</div>
+        <div class="cat-count">5 vendors</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED VENDORS -->
+<section class="section" style="background:var(--white);" id="vendors">
+  <div class="section-inner">
+    <div class="section-label">featured vendors</div>
+    <h2>Top rated in Salt Lake City</h2>
+    <p class="section-sub">Real local businesses, verified reviews.</p>
+    <div class="vendor-grid">
+      <div class="vendor-card">
+        <div class="vendor-top">
+          <div class="vendor-avatar" style="background:var(--pink-light); color:#72243E;">BB</div>
+          <div>
+            <div class="vendor-name">Balloon Babes of SLC</div>
+            <div class="vendor-type">Decor &amp; balloons</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★ <span>5.0 · 51 reviews</span></div>
+        <div class="vendor-desc">Custom balloon arches, themed backdrops, and bouquets. Comes to your location and sets everything up.</div>
+        <div class="vendor-price">From <strong>$150</strong> · Delivery included</div>
+        <button class="vendor-btn">View &amp; book</button>
+      </div>
+      <div class="vendor-card">
+        <div class="vendor-top">
+          <div class="vendor-avatar" style="background:var(--amber-light); color:#633806;">FE</div>
+          <div>
+            <div class="vendor-name">Fillings &amp; Emulsions</div>
+            <div class="vendor-type">Cake &amp; desserts</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★ <span>4.7 · 1,195 reviews</span></div>
+        <div class="vendor-desc">Stunning custom birthday cakes and pastries. One of SLC's most popular bakeries — order 2 weeks ahead.</div>
+        <div class="vendor-price">From <strong>$80</strong> · Pickup or delivery</div>
+        <button class="vendor-btn">View &amp; book</button>
+      </div>
+      <div class="vendor-card">
+        <div class="vendor-top">
+          <div class="vendor-avatar" style="background:var(--teal-light); color:#085041;">BR</div>
+          <div>
+            <div class="vendor-name">Bee Ready Rentals</div>
+            <div class="vendor-type">Tent &amp; furniture</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★ <span>5.0 · 122 reviews</span></div>
+        <div class="vendor-desc">Tables, chairs, tents with 5-day rental window. Delivery and pickup included. Super easy to work with.</div>
+        <div class="vendor-price">From <strong>$200</strong> · 5-day rental</div>
+        <button class="vendor-btn">View &amp; book</button>
+      </div>
+      <div class="vendor-card">
+        <div class="vendor-top">
+          <div class="vendor-avatar" style="background:var(--pink-light); color:#72243E;">FF</div>
+          <div>
+            <div class="vendor-name">Face Fun Face Painting</div>
+            <div class="vendor-type">Entertainment</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★ <span>4.8 · 29 reviews</span></div>
+        <div class="vendor-desc">Professional face painting and airbrush tattoos. Fast, great with kids, loved by parents at every party.</div>
+        <div class="vendor-price">From <strong>$120</strong> · 2-hour minimum</div>
+        <button class="vendor-btn">View &amp; book</button>
+      </div>
+      <div class="vendor-card">
+        <div class="vendor-top">
+          <div class="vendor-avatar" style="background:var(--purple-light); color:#3C3489;">EC</div>
+          <div>
+            <div class="vendor-name">Elizabeth's Catering</div>
+            <div class="vendor-type">Catering &amp; food</div>
+          </div>
+        </div>
+        <div class="stars">★★★★☆ <span>4.7 · 336 reviews</span></div>
+        <div class="vendor-desc">Flexible custom menus, great with dietary needs. Delivers to your backyard with professional setup.</div>
+        <div class="vendor-price">From <strong>$18</strong> per person</div>
+        <button class="vendor-btn">View &amp; book</button>
+      </div>
+      <div class="vendor-card">
+        <div class="vendor-top">
+          <div class="vendor-avatar" style="background:var(--coral-light); color:#712B13;">IN</div>
+          <div>
+            <div class="vendor-name">In The Event</div>
+            <div class="vendor-type">Full decor service</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★ <span>4.9 · 121 reviews</span></div>
+        <div class="vendor-desc">Full-service decoration setup and breakdown. Handles draping, linens, tables, and full backyard transforms.</div>
+        <div class="vendor-price">From <strong>$300</strong> · Setup included</div>
+        <button class="vendor-btn">View &amp; book</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how">
+  <div class="section-inner">
+    <div class="section-label">how it works</div>
+    <h2>Your whole party in minutes</h2>
+    <p class="section-sub">No phone tag. No spreadsheets. No stress.</p>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-num">1</div>
+        <div class="how-title">Tell us about your party</div>
+        <div class="how-body">Party type, date, guest count, and budget. Takes about 60 seconds.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">2</div>
+        <div class="how-title">Browse local vendors</div>
+        <div class="how-body">Filter by category, price, and availability. Read real, verified reviews.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">3</div>
+        <div class="how-title">Build your bundle</div>
+        <div class="how-body">Add cake, decor, catering, and a tent to one cart. One checkout, one confirmation.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">4</div>
+        <div class="how-title">Enjoy the party!</div>
+        <div class="how-body">Vendors show up. Everything is set up. You celebrate stress-free.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-section">
+  <div class="section-inner">
+    <div class="section-label">what people say</div>
+    <h2>SLC families love it</h2>
+    <p class="section-sub">Real reviews from real parties.</p>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"I spent 3 hours calling vendors for my daughter's party last year. This year I booked everything in 20 minutes. Game changer."</div>
+        <div class="test-author">
+          <div class="test-avatar" style="background:var(--pink-light); color:#72243E;">SR</div>
+          <div>
+            <div class="test-name">Sarah R.</div>
+            <div class="test-detail">Kids birthday · West Valley City</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"The bundling feature is brilliant. Booked a tent, balloon arch, and catering together and saved so much time and stress."</div>
+        <div class="test-author">
+          <div class="test-avatar" style="background:var(--teal-light); color:#085041;">MK</div>
+          <div>
+            <div class="test-name">Maria K.</div>
+            <div class="test-detail">Baby shower · Sandy, UT</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"All the vendors were professional and showed up on time. My son's birthday was perfect and I didn't have to coordinate a thing."</div>
+        <div class="test-author">
+          <div class="test-avatar" style="background:var(--purple-light); color:#3C3489;">JP</div>
+          <div>
+            <div class="test-name">James P.</div>
+            <div class="test-detail">Toddler party · Murray, UT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VENDOR CTA -->
+<div class="vendor-strip" id="vendor-form">
+  <h2>Are you a local vendor?</h2>
+  <p>List your business for free and get discovered by hundreds of SLC families planning their next party.</p>
+  <div class="strip-btns">
+    <button class="strip-btn-primary">List your business — it's free</button>
+    <button class="strip-btn-secondary">Learn more</button>
+  </div>
+</div>
+
+<!-- EMAIL SIGNUP / FINAL CTA -->
+<section class="final-cta">
+  <h2>Ready to plan your <em>perfect</em> party?</h2>
+  <p>Join 500+ SLC families who planned stress-free with PartyNest.</p>
+  <div style="display:flex; gap:10px; max-width:400px; margin:0 auto 1.5rem; background:var(--bg); border:1.5px solid var(--border-med); border-radius:var(--radius-pill); padding:6px 6px 6px 18px;">
+    <input type="email" placeholder="Enter your email" style="flex:1; border:none; outline:none; font-family:inherit; font-size:14px; background:transparent; color:var(--text);" />
+    <button style="background:var(--pink); color:white; border:none; padding:9px 20px; border-radius:var(--radius-pill); font-size:14px; font-weight:500; cursor:pointer;">Get early access</button>
+  </div>
+  <p style="font-size:12px; color:var(--text-hint);">No spam. We'll notify you when we launch new vendor categories.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">PartyNest SLC</div>
+  <div class="footer-links">
+    <a class="footer-link" href="#">Browse vendors</a>
+    <a class="footer-link" href="#">List your business</a>
+    <a class="footer-link" href="#">How it works</a>
+    <a class="footer-link" href="mailto:hello@partynestslc.com">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 PartyNest SLC · Salt Lake City, Utah · hello@partynestslc.com</div>
+</footer>
+
+</body>
+</html>
